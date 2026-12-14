@@ -1629,7 +1629,14 @@ export default Vue.extend({
         console.log("loadShareDbList", resdata)
         if (resdata.code === 0) {
           let share_options = resdata.data;
+          share_options.sort((a, b) => {
+            if (a.is_current !== b.is_current) {
+              return a.is_current ? -1 : 1;
+            }
+            return b.end_time.localeCompare(a.end_time);
+          });
           let currentName = "";
+          that.share_db_dic = {};
           that.shardRows = share_options;
           const gLive = { label: that.$t('page.visit_log.shard_group_live'), options: [] };
           const gPeriod = { label: that.$t('page.visit_log.shard_group_period'), options: [] };
